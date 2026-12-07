@@ -1,0 +1,203 @@
+{
+  "FD001": {
+    "engines": 100,
+    "share_over_cap": 0.11,
+    "models": [
+      {
+        "model": "mean",
+        "params": {},
+        "cv_rmse": 41.67,
+        "test_rmse": 43.07,
+        "test_rmse_capped": 41.94,
+        "phm08": 33629.2,
+        "due": 25,
+        "caught": 0,
+        "missed": 25,
+        "false_alarms": 0
+      },
+      {
+        "model": "linear",
+        "params": {
+          "alpha": 100.0
+        },
+        "cv_rmse": 19.21,
+        "test_rmse": 21.1,
+        "test_rmse_capped": 20.01,
+        "phm08": 973.7,
+        "due": 25,
+        "caught": 11,
+        "missed": 14,
+        "false_alarms": 0
+      },
+      {
+        "model": "boosted",
+        "params": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 100
+        },
+        "cv_rmse": 13.9,
+        "test_rmse": 15.19,
+        "test_rmse_capped": 13.93,
+        "phm08": 402.3,
+        "due": 25,
+        "caught": 18,
+        "missed": 7,
+        "false_alarms": 1
+      }
+    ],
+    "train_engines": 100,
+    "sensors_kept": 15
+  },
+  "FD002": {
+    "engines": 259,
+    "share_over_cap": 0.22,
+    "models": [
+      {
+        "model": "mean",
+        "params": {},
+        "cv_rmse": 41.67,
+        "test_rmse": 54.08,
+        "test_rmse_capped": 44.93,
+        "phm08": 153229.3,
+        "due": 61,
+        "caught": 0,
+        "missed": 61,
+        "false_alarms": 0
+      },
+      {
+        "model": "linear",
+        "params": {
+          "alpha": 1000.0
+        },
+        "cv_rmse": 19.75,
+        "test_rmse": 30.56,
+        "test_rmse_capped": 18.83,
+        "phm08": 14553.0,
+        "due": 61,
+        "caught": 46,
+        "missed": 15,
+        "false_alarms": 3
+      },
+      {
+        "model": "boosted",
+        "params": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 100
+        },
+        "cv_rmse": 14.98,
+        "test_rmse": 26.43,
+        "test_rmse_capped": 14.3,
+        "phm08": 8384.8,
+        "due": 61,
+        "caught": 58,
+        "missed": 3,
+        "false_alarms": 4
+      }
+    ],
+    "train_engines": 260,
+    "sensors_kept": 17
+  },
+  "FD003": {
+    "engines": 100,
+    "share_over_cap": 0.15,
+    "models": [
+      {
+        "model": "mean",
+        "params": {},
+        "cv_rmse": 40.63,
+        "test_rmse": 45.07,
+        "test_rmse_capped": 43.7,
+        "phm08": 57949.6,
+        "due": 20,
+        "caught": 0,
+        "missed": 20,
+        "false_alarms": 0
+      },
+      {
+        "model": "linear",
+        "params": {
+          "alpha": 1000.0
+        },
+        "cv_rmse": 18.46,
+        "test_rmse": 21.18,
+        "test_rmse_capped": 19.89,
+        "phm08": 1329.3,
+        "due": 20,
+        "caught": 11,
+        "missed": 9,
+        "false_alarms": 0
+      },
+      {
+        "model": "boosted",
+        "params": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 20
+        },
+        "cv_rmse": 11.79,
+        "test_rmse": 15.2,
+        "test_rmse_capped": 13.35,
+        "phm08": 396.7,
+        "due": 20,
+        "caught": 19,
+        "missed": 1,
+        "false_alarms": 1
+      }
+    ],
+    "train_engines": 100,
+    "sensors_kept": 16
+  },
+  "FD004": {
+    "engines": 248,
+    "share_over_cap": 0.27,
+    "models": [
+      {
+        "model": "mean",
+        "params": {},
+        "cv_rmse": 40.66,
+        "test_rmse": 54.9,
+        "test_rmse_capped": 45.57,
+        "phm08": 189682.8,
+        "due": 53,
+        "caught": 0,
+        "missed": 53,
+        "false_alarms": 0
+      },
+      {
+        "model": "linear",
+        "params": {
+          "alpha": 100.0
+        },
+        "cv_rmse": 19.48,
+        "test_rmse": 32.37,
+        "test_rmse_capped": 22.23,
+        "phm08": 9469.0,
+        "due": 53,
+        "caught": 26,
+        "missed": 27,
+        "false_alarms": 3
+      },
+      {
+        "model": "boosted",
+        "params": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 20
+        },
+        "cv_rmse": 14.45,
+        "test_rmse": 27.02,
+        "test_rmse_capped": 15.39,
+        "phm08": 4842.4,
+        "due": 53,
+        "caught": 46,
+        "missed": 7,
+        "false_alarms": 3
+      }
+    ],
+    "train_engines": 249,
+    "sensors_kept": 17
+  },
+  "runtime_s": 185
+}

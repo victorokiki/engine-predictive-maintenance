@@ -1,0 +1,16 @@
+[project]
+name = "engine-predictive-maintenance"
+version = "0.1.0"
+description = "Remaining useful life of turbofan engines from NASA's C-MAPSS simulated data: a fair comparison of models"
+requires-python = ">=3.12"
+dependencies = ["pandas>=2.2", "numpy>=2", "scikit-learn>=1.6", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rul"]
