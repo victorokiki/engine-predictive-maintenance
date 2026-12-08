@@ -66,6 +66,57 @@ python -m venv .venv
 
 The data are not in this repository. Download `CMAPSSData.zip` from [NASA's open data portal](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data) and extract its `.txt` files into `data/raw/`. NASA's readme gives FD004 as 248 training and 249 test engines. The files hold the reverse, 249 training and 248 test, and agree with each other.
 
+## Prediction service
+
+The FD001 gradient-boosted model is also served over HTTP with FastAPI ([`api.py`](rul/api.py)).
+
+> **Simulated engines, not real aircraft.** The model learned from NASA's C-MAPSS simulation. Its predictions say nothing about any real engine, and the service is a demonstration of model deployment, not a maintenance tool.
+
+**1. Build the model file.** [`export.py`](rul/export.py) fits the boosted model on the FD001 training engines with the parameters cross-validation already chose in `results/summary.json`, so it does no tuning and changes none of the results above. It saves the model, the condition scaler, the feature list and metadata (model version, training subset, scikit-learn version, code commit, and the test RMSE copied from `results/summary.json`) to `models/rul_boosted_FD001.joblib`, about 290 KB. As a check it scores the saved model on the 100 test engines again and stops if that doesn't match the published 15.19 cycles. Model files are build outputs and stay out of git; rebuild them with the same scikit-learn version that will load them.
+
+```bash
+.venv/bin/pip install -e ".[api,dev]"      # Windows: .venv\Scripts\pip
+.venv/bin/python -m rul.export              # needs the data in data/raw; about 10 s; --subset FD002 etc. also works
+.venv/bin/uvicorn rul.api:app --port 8000   # interactive docs at http://127.0.0.1:8000/docs
+```
+
+**2. Endpoints.**
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /health` | whether the service is up and a model is loaded |
+| `GET /model` | subset, version, parameters, sensors, features, and the cross-validated and test RMSE from `results/summary.json` |
+| `POST /predict` | one engine's predicted remaining life in cycles at the last cycle sent, and `service_due: true` when it is 30 cycles or less |
+| `POST /predict/batch` | the same for up to 100 engines: `{"engines": [...]}` |
+
+A request holds at least the engine's last 20 consecutive cycles, oldest first, because the longest feature (the sensor trend) looks back 20 cycles. Each cycle is one row of a C-MAPSS file: the cycle number since the engine entered service, the three operational settings and all 21 sensors. Missing sensors, fewer than 20 cycles, gaps in the cycle numbers, unknown fields, text where a number belongs, and NaN or infinite values each get a 422 response that names the field. Predictions never go much above 125 cycles, because the model was trained on remaining life capped there.
+
+**3. A real call.** This request ([`examples/predict_request.json`](examples/predict_request.json)) is the last 20 recorded cycles, 284 to 303, of FD001 test engine 49, read from NASA's `test_FD001.txt`. It is the engine in the figure above. The service was started with the uvicorn command above and called with:
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @examples/predict_request.json
+```
+
+The response it gave ([`examples/predict_response.json`](examples/predict_response.json)):
+
+```json
+{"engine_id":"FD001-test-49","last_cycle":303,"predicted_rul_cycles":13.1,"service_due":true,"service_threshold_cycles":30,"rul_cap_cycles":125,"model_version":"1.0.0","subset":"FD001"}
+```
+
+NASA's answer file gives this engine 21 cycles left at cycle 303, so the prediction is about 8 cycles early and the service alert is correct. One engine says little on its own; the model's error over all 100 FD001 test engines is the 15.19 cycles in the results table.
+
+The same request with only 10 cycles gave:
+
+```json
+{"detail":[{"type":"too_short","loc":["body","cycles"],"msg":"List should have at least 20 items after validation, not 10","input":[...]}]}
+```
+
+(the `input` echo is shortened here).
+
+**4. Tests.** [`tests/test_api.py`](tests/test_api.py) uses FastAPI's TestClient. It checks `/health` with and without a model file, that `/model` reports the parameters and test RMSE in `results/summary.json`, and that a prediction for a real test engine matches the offline pipeline, with the full record or only its last 20 cycles. A batch call over all 100 FD001 test engines gives back the published test RMSE (15.19) and the 18 engines caught. The validation errors are checked as well. These tests need the data in `data/raw` and skip without it.
+
+**5. Docker.** A [`Dockerfile`](Dockerfile) builds a slim image that runs uvicorn on port 8000, with packages pinned in [`requirements-api.txt`](requirements-api.txt) to the versions the model was exported and tested with. Run `python -m rul.export` first, since the image copies `models/`, then `docker build -t engine-rul .` and `docker run -p 8000:8000 engine-rul`. **The image has not been built or tested:** Docker was not installed on the machine this was written on.
+
 ## Data and credit
 
 Data: A. Saxena, K. Goebel, D. Simon and N. Eklund, "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08, Denver CO, October 2008. Published by NASA's Prognostics Center of Excellence. The catalogue lists no licence.
