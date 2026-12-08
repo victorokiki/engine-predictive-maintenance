@@ -122,3 +122,7 @@ The same request with only 10 cycles gave:
 Data: A. Saxena, K. Goebel, D. Simon and N. Eklund, "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08, Denver CO, October 2008. Published by NASA's Prognostics Center of Excellence. The catalogue lists no licence.
 
 F. O. Heimes, "Recurrent neural networks for remaining useful life estimation", PHM08, 2008, for the 125-cycle cap.
+
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE).
